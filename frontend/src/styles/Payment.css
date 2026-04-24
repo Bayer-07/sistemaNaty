@@ -1,0 +1,237 @@
+.payment-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-bg);
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  margin: 1rem auto 0;
+  width: min(1000px, calc(100% - 2rem));
+}
+
+.payment-header__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.payment-header h1 {
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--brand-purple);
+}
+
+.payment-main {
+  flex: 1;
+  padding: 0 0 2rem;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.payment-summary,
+.payment-method {
+  background: var(--brand-white);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-xl);
+  box-shadow: var(--brand-shadow);
+  padding: 1.25rem;
+}
+
+.payment-summary h2,
+.payment-method h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--brand-purple);
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  font-weight: 700;
+}
+
+.item-qty {
+  color: var(--brand-text);
+  opacity: 0.75;
+}
+
+.item-price {
+  font-weight: 700;
+  color: var(--brand-purple);
+  text-align: right;
+}
+
+.summary-total {
+  padding-top: 1rem;
+  border-top: 1px solid var(--brand-border);
+  text-align: right;
+}
+
+.summary-total h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--brand-purple);
+}
+
+.payment-options {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--brand-border);
+  border-radius: 18px;
+  background: var(--brand-surface-soft);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.payment-option:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--brand-shadow);
+  border-color: rgba(91, 69, 223, 0.24);
+}
+
+.payment-option input[type='radio'] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--brand-purple);
+}
+
+.option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.option-icon {
+  font-size: 1.5rem;
+}
+
+.option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.option-text strong {
+  font-size: 0.95rem;
+}
+
+.option-text small {
+  color: var(--brand-text);
+  opacity: 0.72;
+  font-size: 0.82rem;
+}
+
+.payment-actions {
+  margin-top: 1rem;
+}
+
+.pix-payment-panel {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--brand-radius-lg);
+  border: 1px solid var(--brand-border);
+  background: linear-gradient(135deg, rgba(108, 188, 141, 0.1), rgba(91, 69, 223, 0.08));
+  box-shadow: var(--brand-shadow);
+}
+
+.pix-payment-panel h3 {
+  margin-bottom: 0.85rem;
+  color: var(--brand-purple);
+  font-size: 1rem;
+}
+
+.pix-payment-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 16px;
+  border: 1px solid var(--brand-border);
+  box-shadow: var(--brand-shadow);
+  object-fit: cover;
+}
+
+.pix-payment-placeholder {
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--brand-surface-soft);
+  border: 1px dashed rgba(91, 69, 223, 0.3);
+  color: var(--brand-text);
+  text-align: center;
+}
+
+.pix-payment-placeholder--error {
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+}
+
+@media (max-width: 900px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .payment-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-header__brand {
+    align-self: center;
+  }
+
+  .summary-item {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .item-price {
+    text-align: left;
+  }
+
+  .pix-payment-image {
+    max-width: 100%;
+  }
+}

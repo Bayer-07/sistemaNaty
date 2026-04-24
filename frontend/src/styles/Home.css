@@ -1,0 +1,136 @@
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at top left, rgba(108, 188, 141, 0.2), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(91, 69, 223, 0.24), transparent 36%),
+    linear-gradient(135deg, #1a2a26 0%, #1f1a3f 55%, #0f1118 100%);
+}
+
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 1.5rem;
+}
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.4rem;
+  flex: 1;
+  width: min(920px, 100%);
+  text-align: center;
+}
+
+.logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  animation: fadeInScale 0.8s ease-out;
+}
+
+.logo-box .brand-mark--custom .brand-mark__icon--custom {
+  --logo-width: clamp(300px, 46vw, 500px);
+}
+
+.logo-box .brand-mark:not(.brand-mark--custom) .brand-mark__icon {
+  --brand-mark-icon-size: clamp(5.2rem, 11vw, 7.2rem);
+}
+
+.logo-box .brand-mark:not(.brand-mark--custom) .brand-mark__name {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+}
+
+.logo-title {
+  max-width: 780px;
+  font-size: clamp(1.35rem, 3.6vw, 2.15rem);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 540px;
+  margin-top: 1.5rem;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.enter-hint {
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.home-footer {
+  padding-top: 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-content {
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .home-hero {
+    gap: 1.8rem;
+  }
+
+  .hero-description {
+    margin-top: 0.9rem;
+  }
+}

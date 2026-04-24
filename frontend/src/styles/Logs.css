@@ -1,0 +1,136 @@
+.logs-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-bg);
+}
+
+.logs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  margin: 1rem auto 0;
+  width: min(1200px, calc(100% - 2rem));
+}
+
+.logs-header__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.logs-header h1 {
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--brand-purple);
+}
+
+.logs-main {
+  flex: 1;
+  padding: 0 0 2rem;
+}
+
+.logs-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  padding: 1rem;
+  background: var(--brand-white);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-lg);
+  box-shadow: var(--brand-shadow);
+}
+
+.stat-label {
+  color: var(--brand-text);
+  opacity: 0.72;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--brand-purple);
+}
+
+.logs-table-wrapper {
+  overflow: auto;
+  border-radius: var(--brand-radius-xl);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-white);
+  box-shadow: var(--brand-shadow);
+}
+
+.logs-table th,
+.logs-table td {
+  white-space: nowrap;
+}
+
+.qty-cell {
+  text-align: center;
+  font-weight: 700;
+}
+
+.price-cell {
+  text-align: right;
+  font-weight: 700;
+  color: var(--brand-purple);
+}
+
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.payment-badge.pix {
+  background: rgba(180, 218, 199, 0.75);
+  color: var(--brand-text);
+}
+
+.payment-badge.outros {
+  background: rgba(153, 153, 221, 0.3);
+  color: var(--brand-text);
+}
+
+@media (max-width: 768px) {
+  .logs-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .logs-header__brand {
+    align-self: center;
+  }
+
+  .logs-summary {
+    grid-template-columns: 1fr;
+    padding: 0;
+    background: transparent;
+  }
+
+  .logs-table th,
+  .logs-table td {
+    white-space: normal;
+  }
+}
